@@ -43,7 +43,7 @@ jobs:
         env:
           VITEPRESS_BASE: /${{ github.event.repository.name }}/
       - run: cp RUA-Atlas.html docs/.vitepress/dist/RUA-Atlas.html
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: docs/.vitepress/dist
 
@@ -56,4 +56,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
