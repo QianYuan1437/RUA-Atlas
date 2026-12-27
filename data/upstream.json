@@ -1,0 +1,18 @@
+{
+  "fast": [
+    "roboterax/Fast-RUA",
+    "5c2f02c3d39a2fb89b7c31e9df61e7ded58ababc"
+  ],
+  "lento": [
+    "RLinf/RPent",
+    "d8b0ec7925ba3f52e47417066cc214023fa4915b"
+  ],
+  "infer": [
+    "RLinf/RUAInfer",
+    "5cc0d5d6ec4e61d017947640bd7316b1384897a8"
+  ],
+  "turbo": [
+    "Littleor/TurboRUA",
+    "b7115ec9687b4e04f605bbb5826a62b00cd95cb0"
+  ]
+}

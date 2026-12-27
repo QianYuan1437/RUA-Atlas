@@ -1,0 +1,11 @@
+.research/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+__pycache__/
+*.pyc
+inbox/
+third_party/
+dist/
+.DS_Store
+local-papers/

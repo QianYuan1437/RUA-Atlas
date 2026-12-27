@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUA Atlas · 机器人智能体研究手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f37;--teal:#006b62;--edge:#d6e2df;--muted:#536b70;--paper:#fff;--soft:#f3f7f5}
+body{color:var(--ink);background:var(--paper);margin:0;font:16px/1.87 "Segoe UI","Microsoft YaHei",sans-serif}
+main{display:grid;grid-template-columns:242px minmax(0,1fr);max-width:1260px;margin:auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:40px 22px;background:var(--soft);border-right:1px solid var(--edge)}
+.logo{font-size:26px;letter-spacing:-.8px;font-weight:780;display:block;color:var(--ink);text-decoration:none}
+.logo span{color:var(--teal)} small,.kicker{font:12px/1.55 Consolas,monospace;letter-spacing:1px;color:var(--muted)}
+nav{margin-top:18px}nav a{display:block;padding:7px 10px;color:var(--muted);border-radius:6px;text-decoration:none;font-size:14px}
+nav a[aria-current=true],nav a:hover{background:#dcedea;color:#00584f;font-weight:bold}
+nav a:nth-child(4),nav a:nth-child(7){margin-top:17px}
+nav a span{font:12px Consolas,monospace;opacity:.75;padding-right:9px}
+article{min-width:0;padding:48px clamp(26px,5vw,84px) 96px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px;gap:16px;flex-wrap:wrap}
+header a{font-size:14px}
+h1,h2,h3{line-height:1.45;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(27px,3.1vw,40px);margin:27px 0 16px}
+h2{margin-top:40px;font-size:23px;padding-top:16px;border-top:1px solid var(--edge)}
+h3{font-size:19px;margin:26px 0 10px}
+p,li{overflow-wrap:anywhere}li{margin-bottom:9px}ul,ol{padding-left:25px}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#bc5325}
+article h1+p{color:var(--muted);font-size:17px}
+input,select{border:1px solid #b7ceca;border-radius:6px;padding:10px;color:var(--ink);background:var(--paper);font:inherit;font-size:14px;min-width:0;accent-color:var(--teal)}
+input[type=range]{vertical-align:middle;max-width:50%}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 10px}.tools input{flex:1;min-width:180px}
+table{width:100%;max-width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
+td,th{padding:12px;border-bottom:1px solid var(--edge);min-width:85px;vertical-align:top}td:first-child{min-width:129px}th{text-align:left;background:var(--soft);color:var(--muted)}
+pre{padding:17px;overflow:auto;background:var(--soft);border-radius:7px;font-size:14px}
+code{font: .91em/1.7 Consolas,monospace;background:var(--soft);padding:2px 4px}
+hr{border:0;border-top:1px solid var(--edge)}
+footer{display:flex;justify-content:space-between;gap:14px;font-size:14px;border-top:1px solid var(--edge);margin-top:52px;padding-top:16px}
+.entry{padding:20px 0;border-bottom:1px solid var(--edge)}
+.entry h3{margin:4px 0}.entry p{margin:4px 0}.entry .question{font-size:15px;color:var(--teal)}
+.entry .title{font-size:14px;color:var(--muted)}
+#mobile{display:none}#count{color:var(--muted);font-size:14px}
+@media(max-width:810px){main{display:block}aside{display:flex;align-items:center;justify-content:space-between;position:static;height:auto;padding:12px 18px}nav,aside small{display:none}#mobile{display:block;max-width:55%}.logo{font-size:21px}article{padding:22px 18px 68px}table{display:block;overflow:auto}td,th{padding:9px;font-size:14px}h2{font-size:21px}}
+@media(prefers-color-scheme:dark){:root{--ink:#dae7e5;--muted:#a2b7ba;--teal:#74d8c8;--soft:#172a30;--paper:#102026;--edge:#31464c}}
+</style></head><body>
+<main><aside><div><a class="logo" href="#index">RUA <span>Atlas</span></a><small>ROBOT-USE AGENTS</small></div>
+<nav></nav><select id="mobile" aria-label="切换章节"></select></aside>
+<article><header><span class="kicker">FIELD NOTES　/　2026.12.27</span><a href="#reference/papers">检索论文 ↗</a></header>
+<div id="content"></div><footer></footer></article></main>
+<script>
+/*PAYLOAD*/
+/*LAB*/
+const $=s=>document.querySelector(s)
+const {docs,papers}=library
+const escapeText=s=>{let el=document.createElement('span');el.textContent=s;return el.innerHTML}
+const link=(p,text)=>p?'<a href="#'+p.id+'">'+text+'</a>':'<span></span>'
+$('nav').innerHTML=docs.map((p,i)=>link(p,'<span>'+String(i+1).padStart(2,'0')+'</span>'+p.title)).join('')
+docs.forEach(p=>$('#mobile').add(new Option(p.title,p.id)))
+$('#mobile').onchange=e=>location.hash=e.target.value
+function catalog() {
+  $('#content').innerHTML='<h1>论文与项目索引</h1><p>按首次提交日期排序。每篇配一个阅读问题。项目链接指向代码或作者主页。</p><div class="tools"><input type="search" id="q" aria-label="检索论文" placeholder="关键词、作者、arXiv 编号…"><select id="topic" aria-label="主题"><option value="">全部主题</option></select><select id="kind" aria-label="链接"><option value="">全部论文</option><option>有项目入口</option></select></div><div id="count"></div><section id="hits"></section>'
+  for(const t of new Set(papers.map(p=>p.topic)))$('#topic').add(new Option(t,t))
+  function filter(){
+    let q=$('#q').value.trim().toLowerCase().split(/\s+/)
+    let rows=papers.filter(p=>(!$('#topic').value||p.topic===$('#topic').value)&&(!$('#kind').value||p.project)&&q.every(k=>Object.values(p).join(' ').toLowerCase().includes(k))).sort((a,b)=>b.published.localeCompare(a.published)||b.id.localeCompare(a.id))
+    $('#count').textContent=rows.length+' / '+papers.length+' 篇'
+    $('#hits').innerHTML=rows.map(p=>{
+      let url='https://arxiv.org/abs/'+p.id+p.version
+      let src=p.project?' · <a target="_blank" rel="noopener noreferrer" href="'+encodeURI(p.project)+'">项目 ↗</a>':''
+      return '<div class="entry"><small>'+escapeText(p.published+'　/　'+p.topic+'　/　'+p.id+p.version)+'</small><h3><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+escapeText(p.name)+'</a>'+src+'</h3><p class="title">'+escapeText(p.title)+' · '+escapeText(p.authors[0])+(p.authors.length>1?' 等':'')+'</p><p>'+escapeText(p.note)+'</p><p class="question">'+escapeText(p.question)+'</p></div>'
+    }).join('')||'<p>没有匹配项，试试删去一个关键词或切换主题。</p>'
+  }
+  $('.tools').oninput=filter
+  filter()
+}
+function draw(){
+  const i=Math.max(0,docs.findIndex(p=>p.id===location.hash.slice(1)))
+  const page=docs[i]
+  document.title=page.title+' · RUA Atlas'
+  $('#mobile').value=page.id
+  document.querySelectorAll('nav a').forEach((a,j)=>a.setAttribute('aria-current',String(i===j)))
+  if(page.id==='reference/papers')catalog()
+  else $('#content').innerHTML=page.body
+  if(page.id==='results/index'){
+    $('#content h1').insertAdjacentHTML('afterend','<div id="lab"></div>')
+    mountLab($('#lab'))
+  }
+  $('footer').innerHTML=link(docs[i-1],'← '+docs[i-1]?.title)+link(docs[i+1],docs[i+1]?.title+' →')
+  scrollTo(0,0)
+}
+window.addEventListener('hashchange',draw)
+draw()
+</script></body></html>

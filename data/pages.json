@@ -1,0 +1,46 @@
+[
+  [
+    "研究手册",
+    "index"
+  ],
+  [
+    "从 SuperMimic 出发",
+    "guide/start"
+  ],
+  [
+    "六组研究对读",
+    "guide/routes"
+  ],
+  [
+    "Fast-RUA",
+    "paper/fast"
+  ],
+  [
+    "Lento 1.0",
+    "paper/lento"
+  ],
+  [
+    "TurboRUA",
+    "paper/turbo"
+  ],
+  [
+    "评测指南",
+    "guide/compare"
+  ],
+  [
+    "交互实验",
+    "results/index"
+  ],
+  [
+    "一周阅读路线",
+    "guide/week"
+  ],
+  [
+    "论文与项目索引",
+    "reference/papers"
+  ],
+  [
+    "维护与来源",
+    "reference/method"
+  ]
+]
