@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-27",
+  "first": "2026-12-14",
+  "checked": 150,
+  "known": 50,
+  "candidates": [
+    {
+      "id": "2612.40330",
+      "version": "v1",
+      "title": "STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model",
+      "date": "2026-12-24",
+      "title_match": true
+    },
+    {
+      "id": "2612.37522",
+      "version": "v1",
+      "title": "Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?",
+      "date": "2026-12-22",
+      "title_match": false
+    },
+    {
+      "id": "2612.37232",
+      "version": "v1",
+      "title": "StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents",
+      "date": "2026-12-22",
+      "title_match": true
+    },
+    {
+      "id": "2612.37225",
+      "version": "v1",
+      "title": "Agentic Robotic Ultrasound with an LLM Coding Agent",
+      "date": "2026-12-22",
+      "title_match": true
+    },
+    {
+      "id": "2612.37035",
+      "version": "v1",
+      "title": "TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation",
+      "date": "2026-12-22",
+      "title_match": false
+    },
+    {
+      "id": "2612.36946",
+      "version": "v1",
+      "title": "VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation",
+      "date": "2026-12-22",
+      "title_match": false
+    },
+    {
+      "id": "2612.36391",
+      "version": "v1",
+      "title": "ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting",
+      "date": "2026-12-22",
+      "title_match": false
+    },
+    {
+      "id": "2612.36158",
+      "version": "v1",
+      "title": "LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents",
+      "date": "2026-12-22",
+      "title_match": true
+    },
+    {
+      "id": "2612.36140",
+      "version": "v1",
+      "title": "EnJade: Simulating Coupled Multi-Joint and Deformable Contact Dynamics",
+      "date": "2026-12-22",
+      "title_match": false
+    },
+    {
+      "id": "2612.35449",
+      "version": "v1",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "date": "2026-12-21",
+      "title_match": false
+    },
+    {
+      "id": "2612.35284",
+      "version": "v1",
+      "title": "Autonomous Agentic Learning of Manipulation Skills from a Single Teleoperation Demonstration",
+      "date": "2026-12-21",
+      "title_match": false
+    },
+    {
+      "id": "2612.35259",
+      "version": "v1",
+      "title": "RoboNemesis: Active Testing of Agentic Robotics",
+      "date": "2026-12-21",
+      "title_match": true
+    },
+    {
+      "id": "2612.35234",
+      "version": "v1",
+      "title": "Keep Moving, Robot",
+      "date": "2026-12-21",
+      "title_match": false
+    },
+    {
+      "id": "2612.35204",
+      "version": "v1",
+      "title": "HoloAgent-1 Technical Report",
+      "date": "2026-12-21",
+      "title_match": false
+    },
+    {
+      "id": "2612.34811",
+      "version": "v1",
+      "title": "LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents",
+      "date": "2026-12-21",
+      "title_match": true
+    },
+    {
+      "id": "2612.33569",
+      "version": "v1",
+      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "date": "2026-12-20",
+      "title_match": true
+    },
+    {
+      "id": "2612.32974",
+      "version": "v1",
+      "title": "Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding",
+      "date": "2026-12-20",
+      "title_match": true
+    },
+    {
+      "id": "2612.32891",
+      "version": "v1",
+      "title": "InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use",
+      "date": "2026-12-20",
+      "title_match": true
+    },
+    {
+      "id": "2612.31345",
+      "version": "v1",
+      "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+      "date": "2026-12-18",
+      "title_match": true
+    },
+    {
+      "id": "2612.31068",
+      "version": "v1",
+      "title": "From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation",
+      "date": "2026-12-18",
+      "title_match": true
+    },
+    {
+      "id": "2612.30655",
+      "version": "v1",
+      "title": "AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation",
+      "date": "2026-12-18",
+      "title_match": false
+    },
+    {
+      "id": "2612.30328",
+      "version": "v1",
+      "title": "Robot Design-and-Use Agent: Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators",
+      "date": "2026-12-18",
+      "title_match": false
+    },
+    {
+      "id": "2612.30173",
+      "version": "v1",
+      "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+      "date": "2026-12-18",
+      "title_match": true
+    },
+    {
+      "id": "2612.29342",
+      "version": "v1",
+      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "date": "2026-12-17",
+      "title_match": false
+    },
+    {
+      "id": "2612.29099",
+      "version": "v1",
+      "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+      "date": "2026-12-17",
+      "title_match": true
+    },
+    {
+      "id": "2612.28344",
+      "version": "v1",
+      "title": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+      "date": "2026-12-17",
+      "title_match": true
+    },
+    {
+      "id": "2612.27860",
+      "version": "v1",
+      "title": "Lessons, Not Gradients: Experience-Driven Learning for Robotic Agents",
+      "date": "2026-12-17",
+      "title_match": false
+    },
+    {
+      "id": "2612.26902",
+      "version": "v2",
+      "title": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+      "date": "2026-12-16",
+      "title_match": true
+    },
+    {
+      "id": "2612.24939",
+      "version": "v1",
+      "title": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
+      "date": "2026-12-15",
+      "title_match": true
+    },
+    {
+      "id": "2612.24820",
+      "version": "v3",
+      "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
+      "date": "2026-12-15",
+      "title_match": true
+    },
+    {
+      "id": "2612.24235",
+      "version": "v1",
+      "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+      "date": "2026-12-15",
+      "title_match": false
+    },
+    {
+      "id": "2612.23105",
+      "version": "v1",
+      "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+      "date": "2026-12-14",
+      "title_match": false
+    },
+    {
+      "id": "2612.22959",
+      "version": "v2",
+      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Robot-Use Agents",
+      "date": "2026-12-14",
+      "title_match": true
+    },
+    {
+      "id": "2612.22936",
+      "version": "v1",
+      "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
+      "date": "2026-12-14",
+      "title_match": false
+    },
+    {
+      "id": "2612.22483",
+      "version": "v3",
+      "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+      "date": "2026-12-14",
+      "title_match": true
+    },
+    {
+      "id": "2612.22199",
+      "version": "v1",
+      "title": "Emerge-ICL: A Unified Interaction Context for Robot Use Agent System",
+      "date": "2026-12-14",
+      "title_match": true
+    },
+    {
+      "id": "2612.22178",
+      "version": "v1",
+      "title": "Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System",
+      "date": "2026-12-14",
+      "title_match": true
+    },
+    {
+      "id": "2612.21312",
+      "version": "v1",
+      "title": "Is Action Repair Enough for Embodied Planning? Joint Grounding-Action Repair from Plan Evidence",
+      "date": "2026-12-14",
+      "title_match": false
+    }
+  ],
+  "revisions": []
+}
