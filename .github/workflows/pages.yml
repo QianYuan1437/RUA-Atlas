@@ -1,31 +1,59 @@
-name: Publish handbook
-on: workflow_dispatch
+name: Deploy RUA Atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: rua-atlas-pages
+  cancel-in-progress: false
+
 jobs:
-  pages:
+  build:
     runs-on: ubuntu-latest
-    environment: github-pages
+    timeout-minutes: 12
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python tools/catalog.py --check
       - run: python -m unittest discover -s tests
+      - name: Include latest successful research report
+        run: |
+          branch=$(git ls-remote --heads origin refs/heads/radar)
+          if [[ -n "$branch" ]]; then
+            git fetch --depth=1 origin refs/heads/radar
+            git show FETCH_HEAD:README.md > docs/reference/radar.md
+          fi
       - run: npm ci
-      - uses: actions/configure-pages@v5
-        id: pages
       - run: npm run build
         env:
-          VITEPRESS_BASE: ${{ steps.pages.outputs.base_path }}/
-      - uses: actions/upload-pages-artifact@v3
+          VITEPRESS_BASE: /${{ github.event.repository.name }}/
+      - run: cp RUA-Atlas.html docs/.vitepress/dist/RUA-Atlas.html
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: docs/.vitepress/dist
-      - uses: actions/deploy-pages@v4
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,54 @@
+name: Weekly arXiv radar
+on:
+  schedule:
+    - cron: '23 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rua-atlas-weekly
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
+      - name: Query recent papers and check all tracked versions
+        run: |
+          python tools/weekly.py --output "$RUNNER_TEMP/report"
+          cat "$RUNNER_TEMP/report/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Archive report on the radar branch
+        run: |
+          branch=$(git ls-remote --heads origin refs/heads/radar)
+          if [[ -n "$branch" ]]; then
+            git fetch origin refs/heads/radar:refs/remotes/origin/radar
+            git switch --create radar --track origin/radar
+          else
+            git switch --orphan radar
+          fi
+          cp "$RUNNER_TEMP/report/"{README.md,report.json} .
+          git add -- README.md report.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update arXiv reading queue for $(date -u +%F)"
+            git push origin HEAD:refs/heads/radar
+          fi
+  publish:
+    needs: report
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

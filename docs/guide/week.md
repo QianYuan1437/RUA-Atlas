@@ -16,7 +16,11 @@
 
 ## 每周跟进
 
-在仓库根目录执行。只需要 Python 3.10+ 标准库和网络。
+先看[研究追踪](../reference/radar.md)。每周一北京时间 08:23 计划运行，筛查最近 14 天内首次提交的候选和已收录条目的新版本。两期之间有重叠，方便补读。自动化只更新独立的 [radar 分支](https://github.com/QianYuan1437/RUA-Atlas/tree/radar)，不会替你把候选认定为推荐论文。
+
+想随时刷新，可打开 [Weekly arXiv radar](https://github.com/QianYuan1437/RUA-Atlas/actions/workflows/radar.yml)，选择 Run workflow 和 main。运行成功后自动重新发布站点。也可在本地运行 `python tools/weekly.py`，结果写入 `inbox/weekly/`，不会发布到 GitHub。
+
+想扩大检索范围，可以在仓库根目录执行以下命令。只需要 Python 3.10+ 标准库和网络。
 
 ```bash
 python tools/radar.py

@@ -2,6 +2,8 @@
 
 **机器人抓起杯子后，杯子滑落了。谁能发现，谁能叫停，谁负责重新规划？** 从这个具体问题出发，读懂 Robot-Use Agent（RUA）的感知工具、模型训练、执行反馈与评测。
 
+**[在线文档](https://qianyuan1437.github.io/RUA-Atlas/)** · [研究追踪周报](https://qianyuan1437.github.io/RUA-Atlas/reference/radar.html) · [周报运行记录](https://github.com/QianYuan1437/RUA-Atlas/actions/workflows/radar.yml)
+
 [开始阅读](docs/index.md) · [论文与项目索引](docs/reference/papers.md) · [交互实验说明](docs/results/index.md) · [一周阅读路线](docs/guide/week.md) · [BibTeX](data/papers.bib)
 
 2026-12-27 整理。50 篇选读覆盖 2022 年至 2026 年 12 月，27 条附项目或代码入口。三篇专题核对论文原表与固定提交的源码，其余条目提供研究问题、摘要导读和版本链接。设计参考 [SuperMimic-Auto](https://github.com/QianYuan1437/SuperMimic-Auto)。
@@ -21,6 +23,10 @@
 ## 一个值得亲手核验的差异
 
 TurboRUA 默认 LIBERO 子集有 400 局，其中 160 局属于 Long。完整评测有 2,000 局，其中 500 局属于 Long。保持[论文表 1](https://arxiv.org/pdf/2612.21840v1#page=10)四个分项分数不变，仅替换任务权重，平均值就会从 74.65% 变为 69.96%。这个差值来自重加权计算，子集真实成绩需要另测。[实验过程](docs/results/index.md)
+
+## 每周更新
+
+每周一北京时间 08:23 计划执行 [arXiv 研究追踪](.github/workflows/radar.yml)。自动筛选近 14 天的论文，检查已收录条目的版本变化，在 [radar 分支](https://github.com/QianYuan1437/RUA-Atlas/tree/radar) 保存报告并更新站点。候选论文经过人工核对后再纳入主库。可在 Actions 中选择 **Weekly arXiv radar → Run workflow** 手动刷新。
 
 ## 快速开始
 

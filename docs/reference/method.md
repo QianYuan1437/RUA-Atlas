@@ -19,6 +19,7 @@
 
 - `python tools/catalog.py --check` 对照数据检查目录、文献条目、文内相对链接与上游固定版本。
 - `python -m unittest discover -s tests` 检查检索去重、评测配置的解读和教学计算。
-- `npm run build` 构建 VitePress 和离线 HTML。以子路径托管时设置 `VITEPRESS_BASE`，例如 `/RUA-Atlas/`。仓库包含手动触发的 Pages 工作流，仅在自行发布并配置 GitHub Pages 后使用。
+- `npm run build` 构建 VitePress 和离线 HTML。以子路径托管时设置 `VITEPRESS_BASE`，例如 `/RUA-Atlas/`。每次推送到 main 或周报生成成功后都会构建并部署 Pages。可在 Actions 中手动运行 Deploy RUA Atlas。
+- 主分支的研究追踪页和离线文件保存发布时的快照。线上部署时优先读取 radar 分支的最新报告。若 arXiv 未返回完整版本数据，追踪工作流会失败并保留上期报告。[查看周报历史](https://github.com/QianYuan1437/RUA-Atlas/commits/radar/)。
 
 论文、模型、软件和数据各有其许可。本库以链接指向上游，不附第三方论文 PDF、权重或数据。
