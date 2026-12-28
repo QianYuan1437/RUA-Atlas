@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27",
-  "first": "2026-12-14",
+  "date": "2026-12-28",
+  "first": "2026-12-15",
   "checked": 150,
   "known": 50,
   "candidates": [
@@ -219,55 +219,6 @@
       "version": "v1",
       "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
       "date": "2026-12-15",
-      "title_match": false
-    },
-    {
-      "id": "2612.23105",
-      "version": "v1",
-      "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
-      "date": "2026-12-14",
-      "title_match": false
-    },
-    {
-      "id": "2612.22959",
-      "version": "v2",
-      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Robot-Use Agents",
-      "date": "2026-12-14",
-      "title_match": true
-    },
-    {
-      "id": "2612.22936",
-      "version": "v1",
-      "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
-      "date": "2026-12-14",
-      "title_match": false
-    },
-    {
-      "id": "2612.22483",
-      "version": "v3",
-      "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
-      "date": "2026-12-14",
-      "title_match": true
-    },
-    {
-      "id": "2612.22199",
-      "version": "v1",
-      "title": "Emerge-ICL: A Unified Interaction Context for Robot Use Agent System",
-      "date": "2026-12-14",
-      "title_match": true
-    },
-    {
-      "id": "2612.22178",
-      "version": "v1",
-      "title": "Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System",
-      "date": "2026-12-14",
-      "title_match": true
-    },
-    {
-      "id": "2612.21312",
-      "version": "v1",
-      "title": "Is Action Repair Enough for Embodied Planning? Joint Grounding-Action Repair from Plan Evidence",
-      "date": "2026-12-14",
       "title_match": false
     }
   ],

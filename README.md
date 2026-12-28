@@ -1,6 +1,6 @@
 # 研究追踪
 
-**2026-12-14 至 2026-12-27 · UTC**　新论文候选 38 篇，已收录论文待核修订 0 篇。
+**2026-12-15 至 2026-12-28 · UTC**　新论文候选 31 篇，已收录论文待核修订 0 篇。
 
 每周一北京时间 08:23 计划更新。按首次提交日筛近 14 天，前后两期有重叠。标题命中优先，摘要命中供扩展阅读。条目自动筛选，尚未人工评价。
 
@@ -11,7 +11,7 @@
 本期没有符合条件的条目。
 
 
-## 标题命中 · 21
+## 标题命中 · 17
 
 - 2026-12-24 · [2612.40330v1](https://arxiv.org/abs/2612.40330v1)　STARS&#42;: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model
 - 2026-12-22 · [2612.37232v1](https://arxiv.org/abs/2612.37232v1)　StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents
@@ -30,12 +30,8 @@
 - 2026-12-16 · [2612.26902v2](https://arxiv.org/abs/2612.26902v2)　StreamRUA: Full-Duplex Streaming Robot-Use Agents
 - 2026-12-15 · [2612.24939v1](https://arxiv.org/abs/2612.24939v1)　RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation
 - 2026-12-15 · [2612.24820v3](https://arxiv.org/abs/2612.24820v3)　Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention
-- 2026-12-14 · [2612.22959v2](https://arxiv.org/abs/2612.22959v2)　AtomHarness: Atomic-Level Harnessing for Efficient Robot-Use Agents
-- 2026-12-14 · [2612.22483v3](https://arxiv.org/abs/2612.22483v3)　Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents
-- 2026-12-14 · [2612.22199v1](https://arxiv.org/abs/2612.22199v1)　Emerge-ICL: A Unified Interaction Context for Robot Use Agent System
-- 2026-12-14 · [2612.22178v1](https://arxiv.org/abs/2612.22178v1)　Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System
 
-## 摘要命中 · 17
+## 摘要命中 · 14
 
 - 2026-12-22 · [2612.37522v1](https://arxiv.org/abs/2612.37522v1)　Whole-Body Coordination in Mobile Manipulation: When, How, and to What End&#63;
 - 2026-12-22 · [2612.37035v1](https://arxiv.org/abs/2612.37035v1)　TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation
@@ -51,9 +47,6 @@
 - 2026-12-17 · [2612.29342v1](https://arxiv.org/abs/2612.29342v1)　SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation
 - 2026-12-17 · [2612.27860v1](https://arxiv.org/abs/2612.27860v1)　Lessons, Not Gradients: Experience-Driven Learning for Robotic Agents
 - 2026-12-15 · [2612.24235v1](https://arxiv.org/abs/2612.24235v1)　ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree
-- 2026-12-14 · [2612.23105v1](https://arxiv.org/abs/2612.23105v1)　What Should a Planner Tell an Action Model&#63; An Empirical Study of Context Conditioning in Vision-Language-Action Models
-- 2026-12-14 · [2612.22936v1](https://arxiv.org/abs/2612.22936v1)　PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation
-- 2026-12-14 · [2612.21312v1](https://arxiv.org/abs/2612.21312v1)　Is Action Repair Enough for Embodied Planning&#63; Joint Grounding-Action Repair from Plan Evidence
 
 ## 检索范围
 
