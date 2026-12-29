@@ -2,7 +2,7 @@
 
 **机器人抓起杯子后，杯子滑落了。谁能发现，谁能叫停，谁负责重新规划？** 从这个具体问题出发，读懂 Robot-Use Agent（RUA）的感知工具、模型训练、执行反馈与评测。
 
-**[在线文档](https://qianyuan1437.github.io/RUA-Atlas/)** · [研究追踪周报](https://qianyuan1437.github.io/RUA-Atlas/reference/radar.html) · [周报运行记录](https://github.com/QianYuan1437/RUA-Atlas/actions/workflows/radar.yml)
+**[在线文档](https://qianyuan1437.github.io/RUA-Atlas/)** · [机器人前沿日报](https://qianyuan1437.github.io/RUA-Atlas/daily/) · [研究追踪周报](https://qianyuan1437.github.io/RUA-Atlas/reference/radar.html) · [周报运行记录](https://github.com/QianYuan1437/RUA-Atlas/actions/workflows/radar.yml)
 
 [开始阅读](docs/index.md) · [论文与项目索引](docs/reference/papers.md) · [交互实验说明](docs/results/index.md) · [一周阅读路线](docs/guide/week.md) · [BibTeX](data/papers.bib)
 
@@ -23,6 +23,14 @@
 ## 一个值得亲手核验的差异
 
 TurboRUA 默认 LIBERO 子集有 400 局，其中 160 局属于 Long。完整评测有 2,000 局，其中 500 局属于 Long。保持[论文表 1](https://arxiv.org/pdf/2612.21840v1#page=10)四个分项分数不变，仅替换任务权重，平均值就会从 74.65% 变为 69.96%。这个差值来自重加权计算，子集真实成绩需要另测。[实验过程](docs/results/index.md)
+
+## 机器人前沿日报
+
+[读最新一期](https://qianyuan1437.github.io/RUA-Atlas/daily/) · [订阅 RSS](https://qianyuan1437.github.io/RUA-Atlas/daily/feed.xml) · [历史数据](https://github.com/QianYuan1437/RUA-Atlas/tree/daily) · [运行记录](https://github.com/QianYuan1437/RUA-Atlas/actions/workflows/daily.yml)
+
+北京时间每天 13:35 计划检索 arXiv 的 cs.RO 分类。取最近 300 条中的近一周首发论文，以去掉版本号的 arXiv 编号排除已发条目。按时效、方向、项目与代码链接、Hugging Face Daily Papers 收录情况排序，优先选不同主题，每期最多五篇。无匹配条目时保留上期。选题规则见 [daily.py](tools/daily.py)。
+
+自动选读仅列论文和阅读问题。补写中文导读时，参照[首期结构](data/daily/2026-12-29.json)，在 daily 分支同一日期的 JSON 文件中补全 headline、intro 和每篇的 heading、body、question，再运行 Deploy RUA Atlas。所有论文数据均按文本展示。站点构建合并 daily 分支和首期样本，同名时采用分支内容。每期都有固定网址，RSS 保留最近 30 期。日报与周报独立，不自动写入手册文献库。
 
 ## 每周更新
 

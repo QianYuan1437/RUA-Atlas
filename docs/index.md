@@ -4,7 +4,7 @@
 
 这三个问题贯穿本手册。以桌面操作为主线，从人形动作跟踪出发，读懂模型、感知工具、控制器与记忆如何协作。2026 年 12 月 27 日整理，覆盖 50 篇选读、3 篇专题和 2 个可复算实验。
 
-[查看研究追踪周报](reference/radar.md) · [GitHub 仓库](https://github.com/QianYuan1437/RUA-Atlas)
+[机器人前沿日报](https://qianyuan1437.github.io/RUA-Atlas/daily/) · [查看研究追踪周报](reference/radar.md) · [GitHub 仓库](https://github.com/QianYuan1437/RUA-Atlas)
 
 ## 从这里开始
 

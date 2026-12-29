@@ -38,6 +38,16 @@ jobs:
             git fetch --depth=1 origin refs/heads/radar
             git show FETCH_HEAD:README.md > docs/reference/radar.md
           fi
+      - name: Include published daily editions
+        run: |
+          if [[ -n "$(git ls-remote --heads origin refs/heads/daily)" ]]; then
+            git fetch --depth=1 origin refs/heads/daily
+            git ls-tree --name-only FETCH_HEAD | while read -r name; do
+              if [[ "$name" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}[.]json$ ]]; then
+                git show "FETCH_HEAD:$name" > "data/daily/$name"
+              fi
+            done
+          fi
       - run: npm ci
       - run: npm run build
         env:
