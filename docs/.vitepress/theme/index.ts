@@ -1,3 +1,4 @@
+import MarkdownLink from './MarkdownLink.vue'
 import DefaultTheme from 'vitepress/theme'
 import { h, ref, onMounted, defineComponent } from 'vue'
 import { useData } from 'vitepress'
@@ -16,7 +17,16 @@ export default {
     setup() {
       const {page} = useData()
       return () => h(DefaultTheme.Layout, null, {
-        'doc-before': () => page.value.relativePath === 'results/index.md' ? h(Lab) : null
+        'doc-before': () => {
+          if (page.value.relativePath === 'results/index.md') return h(Lab)
+          if (page.value.relativePath === 'reference/radar.md') {
+            return h(MarkdownLink, {
+              class:'weekly', file:'/reference/weekly.md', label:'下载本期周报 Markdown',
+              filename:'RUA-Atlas-Weekly-'+page.value.frontmatter.reportEnd+'.md'
+            })
+          }
+          return null
+        }
       })
     }
   })

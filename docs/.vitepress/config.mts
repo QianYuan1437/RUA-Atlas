@@ -1,4 +1,4 @@
-import { feed } from '../../tools/editions.mjs'
+import { feed, reportEnd } from '../../tools/editions.mjs'
 import { defineConfig } from 'vitepress'
 import pages from '../../data/pages.json'
 
@@ -14,6 +14,9 @@ export default defineConfig({
     ['link', {rel:'alternate',type:'application/rss+xml',title:'机器人前沿日报',href:base+'daily/feed.xml'}],
     ['link', {rel:'icon',type:'image/svg+xml',href:base+'atlas.svg'}]
   ],
+  transformPageData(page) {
+    if (page.relativePath === 'reference/radar.md') page.frontmatter.reportEnd = reportEnd
+  },
   buildEnd: config => feed(config.outDir),
   themeConfig: {
     nav: [items[0], items[2], items[7], items[9], daily, {text:'周报',link:items[10].link}],

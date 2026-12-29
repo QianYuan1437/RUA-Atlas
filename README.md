@@ -32,9 +32,13 @@ TurboRUA 默认 LIBERO 子集有 400 局，其中 160 局属于 Long。完整评
 
 在[日报](https://qianyuan1437.github.io/RUA-Atlas/daily/)选择日期，点击「下载本期 Markdown」。每期都有固定的 [.md 文件](https://qianyuan1437.github.io/RUA-Atlas/daily/2026-12-29.md)，包含论文版本、原文与 PDF、可用的摘要节选、阅读问题和可选提示词。可离线阅读，或由读者自行提交给自己的 Agent。本站不调用语言模型。首期保留原有导读，RSS 保留最近 30 期。
 
+一次读多期时，点击「按日期合并下载」，选择起止日期或近 7 天、近 30 天、全部。日期按日报出刊日计算，包含首尾两天，未出刊的日期自动跳过。浏览器按 arXiv 编号合并，保留所选期次中版本号最高的一版，附上对应的日报链接。确认期数和去重结果后，点击「合并下载 Markdown」。
+
 抓取任务只有读取权限。独立任务使用当前仓库的临时写令牌，校验字段、日期、链接、敏感信息后仅创建 daily 分支上北京时间当天的 JSON。文件路径由写入程序固定，令牌权限本身仍覆盖仓库内容。构建时遇到异常日报会跳过该期，已审核的首期优先使用主分支样本。静态网站、Markdown 和 RSS 在发布前扫描，发现疑似凭据则停止上传。部署任务单独运行。日报与周报独立，不自动写入手册文献库。
 
 ## 每周更新
+
+在[研究追踪周报](https://qianyuan1437.github.io/RUA-Atlas/reference/radar.html)点击「下载本期周报 Markdown」。[周报文件](https://qianyuan1437.github.io/RUA-Atlas/reference/weekly.md)与页面同时更新，保留标题命中、摘要命中、修订记录与检索范围，附论文 PDF 和可选提示词。
 
 每周一北京时间 08:23 计划执行 [arXiv 研究追踪](.github/workflows/radar.yml)。自动筛选近 14 天的论文，检查已收录条目的版本变化，在 [radar 分支](https://github.com/QianYuan1437/RUA-Atlas/tree/radar) 保存报告并更新站点。候选论文经过人工核对后再纳入主库。可在 Actions 中选择 **Weekly arXiv radar → Run workflow** 手动刷新。
 

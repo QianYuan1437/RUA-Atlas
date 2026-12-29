@@ -2,7 +2,10 @@
 import { computed, ref } from 'vue'
 import { withBase, useRouter } from 'vitepress'
 import { data } from './archive.data.js'
+import MarkdownLink from '../.vitepress/theme/MarkdownLink.vue'
+import RangeDownload from './RangeDownload.vue'
 
+const showRange = ref(false)
 const props = defineProps({edition:Object})
 const router = useRouter()
 const issue = computed(() => props.edition || data.latest)
@@ -45,15 +48,21 @@ function navigate(event) {
       </g>
     </svg>
   </header>
-  <div class="export">
-    <a class="download" :href="withBase('/daily/'+issue.date+'.md')"
-       :download="'RUA-Atlas-'+issue.date+'.md'" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3V15m-5-5 5 5 5-5M4 16v4h16v-4"/>
-      </svg>
-      下载本期 Markdown
-    </a>
-    <span>含论文链接、阅读问题和可选提示词。下载后可自行交给 Agent 解读。</span>
+  <div class="downloads">
+    <div class="export">
+      <MarkdownLink :file="'/daily/'+issue.date+'.md'" :filename="'RUA-Atlas-'+issue.date+'.md'" label="下载本期 Markdown" />
+      <button type="button" class="toggle" aria-controls="download-range"
+              :aria-expanded="showRange" @click="showRange = !showRange">
+        按日期合并下载
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M3 6l5 5 5-5"/>
+        </svg>
+      </button>
+      <span>含论文链接、阅读问题和可选提示词。</span>
+    </div>
+    <div id="download-range">
+      <RangeDownload v-if="showRange" :key="issue.date" :issue="issue" />
+    </div>
   </div>
   <div class="columns">
     <section>
@@ -113,9 +122,11 @@ header{border-bottom:2px solid var(--vp-c-text-1);padding:40px 0 29px}
 .eyebrow{font-weight:700;letter-spacing:.12em;color:var(--ink);font-size:13px}
 .eyebrow span{opacity:.5;margin:0 5px}
 h1{font-size:clamp(32px,4.4vw,51px);font-weight:800;line-height:1.32;letter-spacing:.015em;margin:8px 0 15px}
-.export{display:flex;align-items:center;gap:12px 18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted)}
-.download{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;min-height:44px;white-space:nowrap;color:var(--vp-button-brand-text);background:var(--vp-button-brand-bg);border-radius:7px;transition:background .18s}
-.download:hover{background:var(--vp-button-brand-hover-bg);text-decoration:none}
+.downloads{border-bottom:1px solid var(--line)}
+.export{display:flex;align-items:center;gap:12px 16px;padding:18px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.toggle{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:9px;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 16px;min-height:44px;font-weight:600}
+.toggle:hover,.toggle[aria-expanded=true]{border-color:var(--ink);background:var(--vp-c-brand-soft)}
+.toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .arm{width:29%;color:var(--ink)}
 .actions,.links,.meta{gap:6px 19px;font-size:14px;color:var(--muted)}
 .actions a:first-child{color:inherit}
