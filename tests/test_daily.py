@@ -1,6 +1,8 @@
 import unittest
 from datetime import date
-from tools.daily import links, papers, shortlist, topic
+from unittest.mock import patch
+from pathlib import Path
+from tools.daily import collect, links, papers, shortlist, topic
 
 
 class Daily(unittest.TestCase):
@@ -28,3 +30,9 @@ class Daily(unittest.TestCase):
                            {'2612.00005'}, date(2026,12,29))
         self.assertEqual([x['id'] for x in result], [row(i)['id'] for i in (2,3,1)])
         self.assertTrue(result[0]['hf'])
+
+    @patch('builtins.print')
+    def test_empty_day(self, log):
+        with patch('tools.daily.fetch',return_value=b'<feed/>'), patch('tools.daily.urlopen', side_effect=TimeoutError):
+            self.assertIsNone(collect(date(2026,12,30),Path('data/daily')))
+            log.assert_called_once()

@@ -4,11 +4,16 @@ import pages from '../../data/pages.json'
 
 const items = pages.map(([text, id]) => ({text, link:id==='index' ? '/' : '/' + id}))
 const daily = {text:'机器人日报', link:'/daily/'}
+const base = process.env.VITEPRESS_BASE || '/'
 export default defineConfig({
   lang: 'zh-CN',
   title: 'RUA Atlas',
   description: '机器人智能体研究手册',
-  base: process.env.VITEPRESS_BASE || '/',
+  base,
+  head: [
+    ['link', {rel:'alternate',type:'application/rss+xml',title:'机器人前沿日报',href:base+'daily/feed.xml'}],
+    ['link', {rel:'icon',type:'image/svg+xml',href:base+'atlas.svg'}]
+  ],
   buildEnd: config => feed(config.outDir),
   themeConfig: {
     nav: [items[0], items[2], items[7], items[9], daily, {text:'周报',link:items[10].link}],

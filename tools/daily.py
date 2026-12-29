@@ -95,7 +95,7 @@ def collect(day, archive):
         print('::warning::Hugging Face unavailable:', type(exc).__name__)
     items = shortlist(papers(raw), hf, seen, day)
     if not items:
-        raise SystemExit('No new matching papers. Keep the previous edition.')
+        return None
     questions = {name: q for name, _, q in TOPICS}
     for row in items:
         row['question'] = questions[row['topic']]
@@ -115,5 +115,8 @@ if __name__ == '__main__':
     else:
         seed = ROOT / 'data/daily' / filename
         issue = json.loads(seed.read_text('utf-8')) if seed.exists() else collect(day, args.archive)
+        if issue is None:
+            print('No new matching papers. Keep the previous edition.')
+            raise SystemExit(0)
         dst.write_text(json.dumps(issue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         print(day, len(issue['items']), 'papers')

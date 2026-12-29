@@ -36,6 +36,7 @@ jobs:
           fi
           python tools/daily.py --archive "$archive"
           cd "$archive"
+          if ! compgen -G '*.json' > /dev/null; then exit 0; fi
           git add -- '*.json'
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
