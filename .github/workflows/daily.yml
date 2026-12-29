@@ -4,48 +4,69 @@ on:
     - cron: '35 5 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: rua-atlas-daily
   cancel-in-progress: false
 
 jobs:
-  digest:
-    if: github.ref == 'refs/heads/main'
+  collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'QianYuan1437/RUA-Atlas'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      issue: ${{ steps.select.outputs.issue }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
-      - name: Select papers and preserve existing editions
+      - name: Read public metadata and validate a new issue
+        id: select
         run: |
-          archive="$RUNNER_TEMP/editions"
-          if [[ -n "$(git ls-remote --heads origin refs/heads/daily)" ]]; then
-            git fetch origin refs/heads/daily:refs/remotes/origin/daily
-            git worktree add -b daily "$archive" origin/daily
-          else
-            git worktree add --detach "$archive"
-            git -C "$archive" switch --orphan daily
+          archive="$RUNNER_TEMP/daily"
+          git fetch --depth=1 origin refs/heads/daily:refs/remotes/origin/daily
+          python tools/daily_guard.py import "$archive"
+          file="$archive/$(TZ=Asia/Shanghai date +%F).json"
+          if [[ -f "$file" ]]; then
+            echo 'Already archived. No write requested.'
+            exit 0
           fi
           python tools/daily.py --archive "$archive"
-          cd "$archive"
-          if ! compgen -G '*.json' > /dev/null; then exit 0; fi
-          git add -- '*.json'
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Archive robotics digest for $(TZ=Asia/Shanghai date +%F)"
-            git push origin HEAD:refs/heads/daily
+          if [[ -f "$file" ]]; then
+            python tools/daily_guard.py export "$file"
           fi
+
+  archive:
+    needs: collect
+    if: needs.collect.outputs.issue != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/daily_guard.py
+            /tools/publish_daily.py
+      - name: Validate again and create today's JSON only
+        env:
+          DAILY_ISSUE: ${{ needs.collect.outputs.issue }}
+          DAILY_WRITE_TOKEN: ${{ github.token }}
+        run: python3 -E -s tools/publish_daily.py
+
   publish:
-    needs: digest
+    needs: archive
     permissions:
       contents: read
       pages: write

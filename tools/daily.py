@@ -46,6 +46,15 @@ def links(text):
     return out
 
 
+def excerpt(summary):
+    # Short quoted context only. Keep the full paper linked, not embedded.
+    normalized = ' '.join(summary.split())
+    for sentence in re.split(r'(?<=[.!?]) +', normalized):
+        if 8 <= len(sentence.split()) <= 24 and len(sentence) <= 350 and not re.search(r'[<>]|://', sentence):
+            return sentence
+    return ''
+
+
 def papers(raw):
     for entry in ET.fromstring(raw).findall('{*}entry'):
         def field(key):
@@ -54,9 +63,13 @@ def papers(raw):
         name = topic(field('title'))
         if not name or not re.fullmatch(r'\d{4}\.\d{4,5}v\d+', uid):
             continue
-        yield dict(id=uid, title=field('title'), published=field('published')[:10],
+        quote = excerpt(field('summary'))
+        row = dict(id=uid, title=field('title'), published=field('published')[:10],
                    author=field('author/{*}name'), topic=name,
                    **links(field('comment') + ' ' + field('summary')))
+        if quote:
+            row['excerpt'] = quote
+        yield row
 
 
 def shortlist(rows, hf, seen, today, limit=5):
@@ -110,11 +123,13 @@ if __name__ == '__main__':
     args.archive.mkdir(parents=True, exist_ok=True)
     filename = f'{day}.json'
     dst = args.archive / filename
-    if dst.exists():
+    if dst.exists() or (ROOT / 'data/daily' / filename).exists():
         print('Already archived:', day)
     else:
-        seed = ROOT / 'data/daily' / filename
-        issue = json.loads(seed.read_text('utf-8')) if seed.exists() else collect(day, args.archive)
+        try:
+            issue = collect(day, args.archive)
+        except Exception:
+            raise SystemExit('Public metadata unavailable or invalid. No issue written.') from None
         if issue is None:
             print('No new matching papers. Keep the previous edition.')
             raise SystemExit(0)

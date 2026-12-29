@@ -13,7 +13,8 @@
       "body": "机械臂正在移动，人突然开口时，系统得一边听一边决定要不要打断当前动作。OmniRUA 让部分输入在模型中途就得到响应，深层计算随后补上。作者报告，9B 模型在单张 RTX 5090 上以 27–35 Hz 监控，发出停机指令需要 57–85 毫秒。",
       "question": "如果要算手伸进工作区后机械臂还会前进多少厘米，还缺当时的速度、控制器响应和制动轨迹。读实验时先找计时终点。",
       "code": "https://github.com/boss-server-ops/OmniRUA",
-      "project": "https://boss-server-ops.github.io/OmniRUA-Page/"
+      "project": "https://boss-server-ops.github.io/OmniRUA-Page/",
+      "excerpt": "Multimodal foundation models still operate in a stop-and-wait, half-duplex cycle, staying blind and deaf between requests."
     },
     {
       "id": "2612.44596v1",
@@ -24,7 +25,8 @@
       "heading": "机械臂没有碰到手，灶台却开了",
       "body": "在 RoboNCAP Mini 的仿真实验中，给两种策略加上距离制动后，270 次路径相遇中没有归因于机器人的接触。但在另一项实验里，只要把手放到离旋钮再远 6 厘米的位置，30 次里仍有 23 次打开了炉头，指尖还在危险区内。",
       "question": "距离制动监测的是机械臂和手。若把炉头状态也纳入评测，同一次成功完成任务的动作，应该怎样计分？",
-      "project": "https://blog.yanghai.xyz/RoboNCAP-Project/"
+      "project": "https://blog.yanghai.xyz/RoboNCAP-Project/",
+      "excerpt": "A robot can finish a task by pushing past a hand."
     },
     {
       "id": "2612.45377v1",
@@ -34,7 +36,8 @@
       "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
       "heading": "让 2B 模型指位置，几何计算交给程序",
       "body": "PodeRUA 每轮生成一段 Python，写出图像坐标和三维偏移。九个工具负责投影、相机切换和运动控制。作者把单轮推理从 1.17 秒压到 0.22 秒，在 LIBERO 上报告 90.2% 的成功率，在加入扰动的 LIBERO-PRO 上为 58.7%。",
-      "question": "单轮规划的 0.22 秒和上文的停机延迟测量了不同过程。执行这段程序期间，谁还在看相机？"
+      "question": "单轮规划的 0.22 秒和上文的停机延迟测量了不同过程。执行这段程序期间，谁还在看相机？",
+      "excerpt": "Enabling robots to perform long-horizon manipulation requires combining high-level visual-language reasoning with low-level control."
     },
     {
       "id": "2612.45358v1",
@@ -44,7 +47,8 @@
       "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
       "heading": "摔倒前几秒，偏航误差就开始积累了",
       "body": "MimicDuo 先把整段动作跑完，找出机器人逐渐走偏的位置，再用短时间窗求梯度、修正动作。长时间传递的是仿真状态。作者用单张 RTX 5090 训练，在独立的 MuJoCo-Warp 仿真中评估了 129,514 段动作。",
-      "question": "读到约 15 分钟后零失败时，先看失败阈值，再看未见动作库的表现。这里验证的是仿真跟踪，实机还有延迟和接触误差。"
+      "question": "读到约 15 分钟后零失败时，先看失败阈值，再看未见动作库的表现。这里验证的是仿真跟踪，实机还有延迟和接触误差。",
+      "excerpt": "Short-window differentiable simulation gives accurate gradients but cannot see such drift, so existing methods screen the library with a learned world model."
     },
     {
       "id": "2612.45387v1",
@@ -57,7 +61,8 @@
       "question": "如果只替换其中一只机械臂的控制器，另一只是否还需要重新训练？建议先读替换控制器的实验，再看平均分。",
       "project": "https://look-ahead-together.github.io/",
       "code": "https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally",
-      "hf": true
+      "hf": true,
+      "excerpt": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations."
     }
   ]
 }

@@ -26,7 +26,7 @@ function navigate(event) {
         <a :href="withBase('/daily/feed.xml')" target="_blank">订阅 RSS ↗</a>
       </div>
     </div>
-    <svg viewBox="0 0 290 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+    <svg class="arm" viewBox="0 0 290 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
       <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
         <circle cx="3" cy="3" r=".85" fill="currentColor" stroke="none" opacity=".3"/>
       </pattern></defs>
@@ -45,6 +45,16 @@ function navigate(event) {
       </g>
     </svg>
   </header>
+  <div class="export">
+    <a class="download" :href="withBase('/daily/'+issue.date+'.md')"
+       :download="'RUA-Atlas-'+issue.date+'.md'" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3V15m-5-5 5 5 5-5M4 16v4h16v-4"/>
+      </svg>
+      下载本期 Markdown
+    </a>
+    <span>含论文链接、阅读问题和可选提示词。下载后可自行交给 Agent 解读。</span>
+  </div>
   <div class="columns">
     <section>
       <div v-if="issue.headline" class="lead">
@@ -56,6 +66,7 @@ function navigate(event) {
         <h3>{{ p.heading || p.title }}</h3>
         <p v-if="p.heading" class="original">{{ p.title }}</p>
         <p v-if="p.body">{{ p.body }}</p>
+        <p v-else-if="p.excerpt" class="excerpt" lang="en">{{ p.excerpt }}</p>
         <div class="question"><strong>读论文时</strong>　{{ p.question }}</div>
         <div class="links">
           <a :href="'https://arxiv.org/abs/'+p.id" target="_blank" rel="noopener">arXiv ↗</a>
@@ -82,7 +93,7 @@ function navigate(event) {
         <details>
           <summary>选题与来源</summary>
           <p>从 <a href="https://arxiv.org/list/cs.RO/recent">arXiv 机器人分类</a> 近 300 条中筛选一周内首发论文，按论文编号去重，兼顾方向、开源入口与 <a href="https://huggingface.co/papers">Hugging Face</a> 收录情况。</p>
-          <p>每日北京时间 13:35 计划检索，无新增时保留上期。首发日期按 UTC。自动选读提供阅读问题，中文导读由 AI 根据原始资料整理。实验结果来自作者报告，未经本站复现。</p>
+          <p>每日北京时间 13:35 计划检索，无新增时保留上期。首发日期按 UTC。自动选读提供阅读问题，首期保留已有的 AI 导读。下载仅获取静态文件，本站不会代你调用模型或发送给 Agent。</p>
         </details>
         <a :href="withBase('/reference/radar.html')">研究追踪周报 →</a>
       </div>
@@ -102,7 +113,10 @@ header{border-bottom:2px solid var(--vp-c-text-1);padding:40px 0 29px}
 .eyebrow{font-weight:700;letter-spacing:.12em;color:var(--ink);font-size:13px}
 .eyebrow span{opacity:.5;margin:0 5px}
 h1{font-size:clamp(32px,4.4vw,51px);font-weight:800;line-height:1.32;letter-spacing:.015em;margin:8px 0 15px}
-svg{width:29%;color:var(--ink)}
+.export{display:flex;align-items:center;gap:12px 18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted)}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 17px;min-height:44px;white-space:nowrap;color:var(--vp-button-brand-text);background:var(--vp-button-brand-bg);border-radius:7px;transition:background .18s}
+.download:hover{background:var(--vp-button-brand-hover-bg);text-decoration:none}
+.arm{width:29%;color:var(--ink)}
 .actions,.links,.meta{gap:6px 19px;font-size:14px;color:var(--muted)}
 .actions a:first-child{color:inherit}
 .columns{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:7%;margin-top:32px}
@@ -116,6 +130,7 @@ article:first-child{padding-top:0}
 .meta b,.question strong,small{color:var(--ink)}
 .meta span,.original{font-size:13px;color:var(--muted)}
 h3{font-size:23px;font-weight:700;line-height:1.5;margin-top:9px}
+.excerpt{font-size:15px;color:var(--muted);line-height:1.65}
 .original{line-height:1.5;margin:5px 0 12px}
 .question{padding-left:16px;border-left:3px solid var(--vp-c-brand-2);font-size:15px;line-height:1.85;margin:18px 0}
 .links{gap:4px 22px}
@@ -131,13 +146,14 @@ summary{cursor:pointer;font-weight:600}
 details p{font-size:14px;color:var(--muted)}
 @media(max-width:800px){
   .paper{padding:0 21px 45px}header{padding:23px 0 19px;position:relative}
-  svg{position:absolute;width:23%;right:0;top:27px;max-width:130px}
+  .export{align-items:stretch;flex-direction:column;font-size:13px;gap:9px;padding:15px 0}
+  .arm{position:absolute;width:23%;right:0;top:27px;max-width:130px}
   .actions{font-size:12px;gap:6px 12px}.columns{display:flex;flex-direction:column;gap:22px;margin-top:22px}
   aside{order:-1}.sticky{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:static}
   nav,.row strong,.sticky>a{display:none}select{width:135px;margin:0;padding:5px;font-size:13px}
   details{border:0;margin:0 0 0 auto;padding:0}details[open]{width:100%}
   h3{font-size:20px}p{font-size:16px}article{padding:22px 0}.links{gap:12px}.meta{font-size:13px}
 }
-@media(max-width:365px){svg,.row{display:none}}
+@media(max-width:365px){.arm,.row{display:none}}
 @media(prefers-reduced-motion:reduce){nav a{transition:none;transform:none!important}}
 </style>
