@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-30",
+  "items": [
+    {
+      "id": "2612.46308v1",
+      "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+      "published": "2026-12-29",
+      "author": "Peiran Wu",
+      "topic": "机器人智能体",
+      "project": "https://robota-ai.github.io/robota-pd/",
+      "excerpt": "We introduce Robota-PD, a privileged distillation method that reduces both costs within pure RL.",
+      "hf": true,
+      "question": "把外部感知和动作工具拿掉后，模型还能完成哪几步？"
+    },
+    {
+      "code": "https://github.com/Gamma-Robot/Gamma-Zero",
+      "project": "https://gamma0-robotics.github.io/",
+      "id": "2612.44265v2",
+      "title": "Gamma-Zero ($γ_0$): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+      "published": "2026-12-28",
+      "author": "Jiakun Zheng",
+      "topic": "人形与运动控制",
+      "excerpt": "Humanoid whole-body loco-manipulation requires continuous coordination between how a robot moves through its environment and how it interacts with objects.",
+      "hf": true,
+      "question": "训练和评测用了哪些机器人？重点看跨地形、未见动作和实机测试。"
+    },
+    {
+      "id": "2612.47170v1",
+      "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+      "published": "2026-12-29",
+      "author": "Dongda Li",
+      "topic": "VLA 与世界模型",
+      "code": "https://github.com/dongdongbh/selection-regret",
+      "excerpt": "Automatic evaluators choose which robot policy to deploy, yet they are validated by rank correlation with real-robot success over three to eight policies.",
+      "question": "比较训练数据、动作频率和未见任务，哪些条件在基线之间保持一致？"
+    },
+    {
+      "id": "2612.45777v1",
+      "title": "SurfInst-GS: Surface-Aligned Contrastive Instance Gaussian Splatting SLAM with Lightweight Semantic Purification and Multi-Plane Editing",
+      "published": "2026-12-29",
+      "author": "Zhenzhong Cao",
+      "topic": "导航与感知",
+      "code": "https://github.com/zhenzhongcao/SurfInst-GS",
+      "excerpt": "Real-time dense simultaneous localization and mapping (SLAM) with open-vocabulary 3D instance understanding and interactive editability remains challenging.",
+      "question": "地图和定位信息来自哪里？换到陌生环境时是否需要重新建图？"
+    },
+    {
+      "id": "2612.47164v1",
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "published": "2026-12-29",
+      "author": "Suhwan Choi",
+      "topic": "控制与规划",
+      "project": "https://worv-ai.github.io/worv-0",
+      "excerpt": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning.",
+      "question": "控制周期是多少？约束、扰动和计算时间如何影响实际执行？"
+    }
+  ]
+}
