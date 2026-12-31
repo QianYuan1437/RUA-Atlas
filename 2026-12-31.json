@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "code": "https://github.com/tower-benchmark/TOWER",
+      "id": "2612.47800v1",
+      "title": "TOWER: A Physically Grounded Benchmark for Contact-Rich, Long-Horizon Bimanual Manipulation",
+      "published": "2026-12-30",
+      "author": "Chak-Wing Mak",
+      "topic": "安全与评测",
+      "excerpt": "A measurement-grounded Real2Sim pipeline calibrates scene geometry, camera views, robot dynamics, and contact friction to construct aligned simulated counterparts for scalable evaluation.",
+      "hf": true,
+      "question": "评测是否把任务完成、碰撞和中断后的恢复分开统计？"
+    },
+    {
+      "code": "https://github.com/chenkangjie1123/Instant-RUA",
+      "project": "https://chenkangjie1123.github.io/Instant-RUA/",
+      "id": "2612.46283v1",
+      "title": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+      "published": "2026-12-29",
+      "author": "Kangjie Chen",
+      "topic": "机器人智能体",
+      "excerpt": "Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion.",
+      "hf": true,
+      "question": "把外部感知和动作工具拿掉后，模型还能完成哪几步？"
+    },
+    {
+      "project": "https://guanjiechen118.github.io/WeaveWAM/",
+      "id": "2612.48085v1",
+      "title": "WeaveWAM: Weaving Public Human and Robotic Data into a Causal World Action Model",
+      "published": "2026-12-30",
+      "author": "Guanjie Chen",
+      "topic": "VLA 与世界模型",
+      "excerpt": "Scaling generalist world action models (WAMs) has outgrown robot teleoperation alone, making public human, handheld, and robotic videos a compelling foundation.",
+      "hf": true,
+      "question": "比较训练数据、动作频率和未见任务，哪些条件在基线之间保持一致？"
+    },
+    {
+      "id": "2612.49157v1",
+      "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+      "published": "2026-12-30",
+      "author": "Xuchuan Chen",
+      "topic": "人形与运动控制",
+      "project": "https://galaxygeneralrobotics.github.io/anthrovla/",
+      "excerpt": "Humans, in contrast, show whole-body intelligence (WBI): spatially, they coordinate the whole body to accomplish a task, and temporally, they move smoothly and continuously.",
+      "question": "训练和评测用了哪些机器人？重点看跨地形、未见动作和实机测试。"
+    },
+    {
+      "id": "2612.48815v1",
+      "title": "Dual-Sim: Interlocked Physical-Generative World Simulator for Robotic Manipulation",
+      "published": "2026-12-30",
+      "author": "Chen Gao",
+      "topic": "灵巧操作",
+      "project": "https://dual-sim-project.github.io/",
+      "excerpt": "Action-conditioned video world models, i.e., world simulators, predict future videos of a robot executing given actions, offering a photorealistic environment for robotic manipulation.",
+      "question": "成功的标准是抓住、放稳还是整段完成？留意新物体上的测试。"
+    }
+  ]
+}
