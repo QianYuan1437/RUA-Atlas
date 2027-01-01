@@ -1,0 +1,55 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "2612.49571v1",
+      "title": "RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents",
+      "published": "2026-12-31",
+      "author": "Jiaqi Fan",
+      "topic": "机器人智能体",
+      "code": "https://github.com/Jq-F/RecoverScope",
+      "excerpt": "Fixed retries rarely rescue misaligned grasps, while online VLM repair substantially increases inference latency and token overhead and often causes harmful edits.",
+      "question": "把外部感知和动作工具拿掉后，模型还能完成哪几步？"
+    },
+    {
+      "id": "2612.50937v1",
+      "title": "Reversed Action Effects in Driving World Models",
+      "published": "2026-12-31",
+      "author": "Jewel Benny",
+      "topic": "VLA 与世界模型",
+      "code": "https://github.com/jewelben/reversed-action-effects",
+      "excerpt": "World models for driving are typically trained on logs of expert drivers, and are then used to estimate the outcome of other actions.",
+      "question": "比较训练数据、动作频率和未见任务，哪些条件在基线之间保持一致？"
+    },
+    {
+      "id": "2612.50734v1",
+      "title": "PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies",
+      "published": "2026-12-31",
+      "author": "Yuhao Wei",
+      "topic": "控制与规划",
+      "code": "https://github.com/wyh-autonomy/PolarFlow",
+      "excerpt": "World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving.",
+      "question": "控制周期是多少？约束、扰动和计算时间如何影响实际执行？"
+    },
+    {
+      "id": "2612.50477v1",
+      "title": "Where to Touch to Grasp a Partially Occluded Part: Touching Where the Grasp Success Probability Rises Most",
+      "published": "2026-12-31",
+      "author": "Naoshi Nishihashi",
+      "topic": "灵巧操作",
+      "code": "https://github.com/Nishina-N/Physics-Informed-Touch-Selection",
+      "excerpt": "Small parts on a shelf are often only partly visible, because the shelf board above hides their back from the robot's head camera.",
+      "question": "成功的标准是抓住、放稳还是整段完成？留意新物体上的测试。"
+    },
+    {
+      "id": "2612.49912v1",
+      "title": "Driving Through Wildfire Smoke: Closed-Loop Benchmarking and Failure Diagnosis of Vision-Language-Action Models for Autonomous Driving",
+      "published": "2026-12-31",
+      "author": "Parthib Roy",
+      "topic": "安全与评测",
+      "code": "https://github.com/Mi3-Lab/driving-through-weather",
+      "excerpt": "Real-world driving data in wildfire smoke are scarce, and testing in these conditions puts drivers at risk.",
+      "question": "评测是否把任务完成、碰撞和中断后的恢复分开统计？"
+    }
+  ]
+}
